@@ -18,7 +18,7 @@ from runapi.runway import RunwayClient
 client = RunwayClient()  # reads RUNAPI_API_KEY, or pass api_key="sk-..."
 
 task = client.text_to_video.create(
-    model="...",
+    model="runway",
     prompt="A drone shot over a coastal city at sunset, cinematic",
     duration_seconds=5,
     output_resolution="720p",
@@ -27,7 +27,7 @@ task = client.text_to_video.create(
 status = client.text_to_video.get(task.id)
 
 extended = client.extend_video.create(
-    model="...",
+    model="runway",
     source_task_id=task.id,
     prompt="Continue the camera push toward the harbor",
     output_resolution="720p",
@@ -38,7 +38,7 @@ Use `create` when you want to submit a task and return quickly, `get` when you n
 
 ```python
 result = client.text_to_video.run(
-    model="...",
+    model="runway",
     prompt="A serene mountain lake at dawn, slow pan",
     duration_seconds=5,
     output_resolution="720p",
